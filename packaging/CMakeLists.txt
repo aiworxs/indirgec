@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+project(PortableWhisper LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 17)
+add_subdirectory(whisper.cpp-1.9.6)
+add_executable(lyric-sync lyric-sync.cpp)
+target_link_libraries(lyric-sync PRIVATE whisper ggml)
